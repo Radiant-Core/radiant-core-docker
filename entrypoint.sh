@@ -71,7 +71,11 @@ write_conf() {
         # Settings that apply to one network only belong in that network's section
         echo "[${NETWORK}]"
         echo "port=${P2P_PORT}"
-        echo "bind=0.0.0.0:${P2P_PORT}"
+        # radiantd refuses to start with a bind and listen=0, so no bind when the settings page
+        # turns incoming connections off
+        if ! { [ -f "${SETTINGS_FILE}" ] && grep -qx 'listen=0' "${SETTINGS_FILE}"; }; then
+            echo "bind=0.0.0.0:${P2P_PORT}"
+        fi
         echo "rpcport=${RPC_PORT}"
         echo "rpcbind=0.0.0.0"
     } > "${conf}"
