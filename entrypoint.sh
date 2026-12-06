@@ -65,6 +65,8 @@ write_conf() {
             echo "# From ${SETTINGS_FILE}"
             grep -E '^(listen|maxconnections|maxuploadtarget|blocksonly|dbcache|maxmempool|txindex|prune)=[0-9]{1,7}$' \
                 "${SETTINGS_FILE}" || true
+            # The public address to advertise: an IPv4 or IPv6 address, checked by the page
+            grep -E '^externalip=[0-9A-Fa-f:.]{2,45}$' "${SETTINGS_FILE}" || true
         fi
         echo "includeconf=user.conf"
         echo

@@ -38,7 +38,7 @@ The container runs as user 1000:1000 and keeps everything in `/data/radiant`.
 
 `entrypoint.sh` writes `radiant.conf` from these at every start. Put your own settings in `user.conf` in the data directory; it is created once with `dbcache=1000` and then left alone.
 
-`SETTINGS_FILE` is for the Settings page of the [dashboard](https://github.com/Radiant-Core/radiant-core-ui). Only `listen`, `maxconnections`, `maxuploadtarget`, `blocksonly`, `dbcache`, `maxmempool`, `txindex` and `prune` with whole-number values are taken from it, and they take precedence over the same settings in `user.conf`.
+`SETTINGS_FILE` is for the Settings page of the [dashboard](https://github.com/Radiant-Core/radiant-core-ui). Only `listen`, `maxconnections`, `maxuploadtarget`, `blocksonly`, `dbcache`, `maxmempool`, `txindex` and `prune` with whole-number values, and `externalip` as an IP address, are taken from it, and they take precedence over the same settings in `user.conf`.
 
 ZMQ has no password: anyone who can reach the port receives the notifications. Never publish it; keep it to the network the indexer is on.
 
